@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Flatmates balance board</h1>
+    <p>Import the spreadsheet, review anomalies, and settle in INR.</p>
+  </div>
+  {% if latest_report %}
+    <a class="button secondary" href="{{ url_for('report', report_id=latest_report.id) }}">Latest import report</a>
+  {% else %}
+    <a class="button" href="{{ url_for('import_view') }}">Import CSV</a>
+  {% endif %}
+</section>
+
+<section class="grid two">
+  <div class="panel">
+    <h2>One number per person</h2>
+    <table>
+      <thead><tr><th>Person</th><th>Balance</th><th></th></tr></thead>
+      <tbody>
+      {% for row in balances %}
+        <tr>
+          <td>{{ row.name }}</td>
+          <td class="{{ 'positive' if row.balance > 0 else 'negative' if row.balance < 0 else '' }}">
+            ₹{{ row.balance|money }}
+          </td>
+          <td><a href="{{ url_for('trace', name=row.name) }}">Trace</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Settlement plan</h2>
+    {% if plan %}
+      <ul class="settlements">
+        {% for item in plan %}
+          <li><strong>{{ item.from }}</strong> pays <strong>{{ item.to }}</strong> ₹{{ item.amount|money }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No settlements needed yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Recent expenses</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Description</th><th>Payer</th><th>Amount</th><th>Source</th></tr></thead>
+    <tbody>
+    {% for expense in expenses %}
+      <tr>
+        <td>{{ expense.expense_date }}</td>
+        <td>{{ expense.description }}</td>
+        <td>{{ expense.payer }}</td>
+        <td>₹{{ expense.amount_inr|money }}</td>
+        <td>{% if expense.source_row %}CSV row {{ expense.source_row }}{% else %}Manual{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

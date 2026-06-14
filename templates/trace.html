@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Balance trace for {{ name }}</h1>
+  <p>These are the expense shares that make up this person’s debt side of the balance.</p>
+  <table>
+    <thead><tr><th>Date</th><th>Expense</th><th>Paid by</th><th>{{ name }} share</th><th>Expense total</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td>{{ row.expense_date }}</td>
+        <td>{{ row.description }}</td>
+        <td>{{ row.payer }}</td>
+        <td>₹{{ row.share_amount_inr|money }}</td>
+        <td>₹{{ row.amount_inr|money }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

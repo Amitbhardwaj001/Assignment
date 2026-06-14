@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Group membership timeline</h1>
+  <form method="post" class="inline-form">
+    <input name="name" list="people" placeholder="Name" required>
+    <datalist id="people">{% for person in people %}<option value="{{ person.name }}">{% endfor %}</datalist>
+    <input type="date" name="joined_on" value="{{ today }}" required>
+    <input type="date" name="left_on">
+    <button>Add membership</button>
+  </form>
+  <table>
+    <thead><tr><th>Person</th><th>Joined</th><th>Left</th></tr></thead>
+    <tbody>
+    {% for row in memberships %}
+      <tr><td>{{ row.name }}</td><td>{{ row.joined_on }}</td><td>{{ row.left_on or "Active" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Expenses</h1>
+  <form method="post" class="inline-form">
+    <input type="date" name="date" value="{{ today }}" required>
+    <input name="description" placeholder="Description" required>
+    <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount INR" required>
+    <select name="payer" required>
+      {% for person in people %}<option>{{ person.name }}</option>{% endfor %}
+    </select>
+    <fieldset>
+      <legend>Split with</legend>
+      {% for person in people %}
+        <label class="check"><input type="checkbox" name="participants" value="{{ person.name }}" checked> {{ person.name }}</label>
+      {% endfor %}
+    </fieldset>
+    <button>Add equal expense</button>
+  </form>
+  <table>
+    <thead><tr><th>Date</th><th>Description</th><th>Payer</th><th>Amount</th><th>Split</th></tr></thead>
+    <tbody>
+    {% for expense in expenses %}
+      <tr><td>{{ expense.expense_date }}</td><td>{{ expense.description }}</td><td>{{ expense.payer }}</td><td>₹{{ expense.amount_inr|money }}</td><td>{{ expense.split_type }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

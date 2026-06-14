@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Import spreadsheet</h1>
+  <p>The importer reads the CSV as provided, detects problems, and produces a report before balances are shown.</p>
+  <form method="post" enctype="multipart/form-data" class="form-card">
+    <label>CSV file <input type="file" name="csv_file" accept=".csv" required></label>
+    <button type="submit">Import and review</button>
+  </form>
+</section>
+{% endblock %}

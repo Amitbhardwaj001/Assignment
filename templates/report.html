@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero compact">
+  <div>
+    <h1>Import report</h1>
+    <p>{{ report.rows_seen }} rows, {{ report.expenses_created }} expenses, {{ report.payments_created }} payments, {{ report.anomalies_count }} anomalies.</p>
+  </div>
+  <a class="button" href="{{ url_for('dashboard') }}">View balances</a>
+</section>
+<section class="panel">
+  <table>
+    <thead><tr><th>Row</th><th>Severity</th><th>Code</th><th>Detected</th><th>Action taken</th></tr></thead>
+    <tbody>
+    {% for item in anomalies %}
+      <tr>
+        <td>{{ item.row_number }}</td>
+        <td><span class="badge {{ item.severity }}">{{ item.severity }}</span></td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.message }}</td>
+        <td>{{ item.action }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
